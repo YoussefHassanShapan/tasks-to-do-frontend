@@ -15,7 +15,6 @@ export class App {
     users = DUMMY_USERS;
   selectedUserId!:string;
   get SelectedUser(){
-    debugger
     return this.users.find((user)=>user.id===this.selectedUserId);
   }
   onSelectUser(id:string){

@@ -6,26 +6,27 @@ import { TaskService } from '../../services/task.service';
   selector: 'app-new-task',
   imports: [FormsModule],
   templateUrl: './new-task.html',
-  styleUrl: './new-task.css'
+  styleUrl: './new-task.css',
 })
 export class NewTask {
   @Output() close = new EventEmitter();
-  @Input() userId!:string;
-  enteredTitle='';
-  enteredDate='';
-  enteredSummary='';
+  @Input() userId!: string;
+  enteredTitle = '';
+  enteredDate = '';
+  enteredSummary = '';
   private taskService = inject(TaskService);
-onClose(){
-this.close.emit();
-}
-onSubmit(){
-this.taskService.addTask(
-  {
-    titel:this.enteredTitle,
-    summary:this.enteredSummary,
-    date:this.enteredDate
-  },this.userId
-)
-this.close.emit();
-}
+  onClose() {
+    this.close.emit();
+  }
+  onSubmit() {
+    this.taskService.addTask(
+      {
+        titel: this.enteredTitle,
+        summary: this.enteredSummary,
+        date: this.enteredDate,
+      },
+      this.userId
+    );
+    this.close.emit();
+  }
 }
